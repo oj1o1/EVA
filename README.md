@@ -13,24 +13,45 @@ EVA is a concept prototype for women's health. It is **not another period tracke
 3. **Trial of one** – after starting a method, every signal is compared with her own baseline (weeks 3–12 vs before), using bootstrap confidence intervals, a minimum meaningful change, change-point detection for when a mood drop began, and the option to set self-reported stressful days aside. Each signal gets a verdict: real change, no real change, or not sure yet.
 4. **Doctor report** – a one-page, copyable summary. The decision stays with her and her doctor.
 
-## How it is built
+## Project structure
 
-- One self-contained `index.html`: HTML, CSS and vanilla JavaScript. No build step, no backend, no external data.
-- Synthetic data generator with a seeded random number generator (`simulate()`), so results are reproducible.
-- ML / data science in plain JS: weighted kNN with normal-approximation error bars (`knn()`), bootstrap difference of means and verdict logic (`analyze()`), weekly change-point detection, temperature-rhythm flattening ratio.
-- Multilingual check-in understanding with a small lexicon (`parse()`), replies in the user's language.
-- Voice: inside Claude it uses Claude's dictation and text-to-speech; anywhere else it falls back to the browser's Web Speech API (Chrome or Edge for the mic).
-- Light and dark themes, responsive down to 360 px.
+```
+eva/
+├── index.html            page layout
+├── css/styles.css        design (light + dark themes, responsive)
+├── js/
+│   ├── stats.js          seeded RNG, mean, sd, sigmoid
+│   ├── methods.js        methods, signals, and the safety rule that runs before any model
+│   ├── simulate.js       synthetic wearable + check-in data for one woman
+│   ├── preview.js        kNN "women like you" model over a simulated cohort
+│   ├── trial.js          n-of-1 analysis: bootstrap intervals, verdicts, onset, temperature rhythm
+│   ├── checkin.js        English / Hindi / Hinglish / Marathi check-in understanding
+│   ├── voice.js          mic + spoken replies (Claude, or the browser's Web Speech API)
+│   └── app.js            rendering and events
+├── tests/                18 unit tests (node:test, no dependencies)
+├── docs/method.md        how the statistics work, assumptions and limits
+└── .github/workflows/    runs the tests on every push
+```
+
+No framework, no build step, no dependencies. See [docs/method.md](docs/method.md) for the maths.
+
+## Tests
+
+```bash
+npm test
+```
+
+They check what matters: the migraine rule always blocks the combined pill; a copper IUD is not blamed for mood changes; a real mood drop on the combined pill is detected; setting stressful days aside reduces false blame; the temperature rhythm flattens on the pill; Hindi and Marathi are told apart; results are reproducible from a seed.
 
 ## Run it
 
 ```bash
 # any static server works; the mic needs http://localhost or https
-python3 -m http.server 8000
+npm start   # or: python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-Opening `index.html` directly also works, except the microphone (browsers block it on `file://`).
+It must be served over http (it uses JavaScript modules); double-clicking `index.html` will show a blank page.
 
 ## Put it on GitHub Pages
 
