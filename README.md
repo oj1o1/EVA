@@ -1,3 +1,5 @@
+<img width="1837" height="772" alt="image" src="https://github.com/user-attachments/assets/f0936abe-7ce5-4727-8c36-9f1d7061645a" />
+
 # EVA — try your birth control on your body first
 
 EVA is a concept prototype for women's health. It is **not another period tracker**. It answers the question women actually ask after starting contraception: *is this method changing my body, or is it just life?*
@@ -5,6 +7,10 @@ EVA is a concept prototype for women's health. It is **not another period tracke
 > Meera doesn't know whether her low mood is the pill or exam week, so EVA learns her body from her smart ring and a daily voice check-in, sets the stressful days aside, and tells her with evidence what the pill is really doing to her.
 
 **All data in this prototype is simulated in the browser. EVA is not a diagnosis or medical advice.**
+<img width="1637" height="902" alt="image" src="https://github.com/user-attachments/assets/31a3063a-92a2-4b43-be40-b310553b0ad9" />
+<img width="1666" height="881" alt="image" src="https://github.com/user-attachments/assets/e7579e66-555b-4da5-9609-317fc9f83213" />
+<img width="1643" height="917" alt="image" src="https://github.com/user-attachments/assets/c4492312-5633-4694-bdec-8d53c13fd796" />
+<img width="1628" height="791" alt="image" src="https://github.com/user-attachments/assets/418943aa-7d8c-4400-a09a-f5d4ff626f11" />
 
 ## What it does
 
